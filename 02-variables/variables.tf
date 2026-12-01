@@ -4,10 +4,15 @@ variable "ami_id" {
    description = "Ami is of instance"
 }
 
-variable "instance_id" {
+variable "instance_type" {
    type        = string
    default     = "t3.micro"
    description = "Ami is of instance"
+
+   validation {
+    condition     = contains(["t3.micro", "t3.small", "t3.medium", "t3.large"], var.instance_type)
+    error_message = "Instance type must be t3.micro, t3.small, t3.medium or t3.large"
+  }
 }
 
 variable "ec2_tags" {
@@ -30,3 +35,4 @@ variable "from_port" {
     type = number
     default = 0
 }
+
